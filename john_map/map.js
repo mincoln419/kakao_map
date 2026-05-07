@@ -198,8 +198,10 @@ function findRoute() {
       document.getElementById('dest-addr').textContent   = destData.addr;
 
       document.getElementById('kakao-link').href =
-        'https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=' +
-        encodeURIComponent(originData.y + ',' + originData.x + ';' + destData.y + ',' + destData.x);
+        'https://map.kakao.com/link/from/' +
+        encodeURIComponent(originData.name) + ',' + originData.y + ',' + originData.x +
+        '/to/' +
+        encodeURIComponent(destData.name) + ',' + destData.y + ',' + destData.x;
 
       document.getElementById('result-panel').style.display = 'flex';
       selectRoute('RECOMMEND');
