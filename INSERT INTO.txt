@@ -1,0 +1,43 @@
+INSERT INTO
+    qa.t_order (
+        customer_id,
+        customer_nm,
+        order_no,
+        product_id,
+        amount,
+        order_date,
+        order_status,
+        created_at,
+        updated_at,
+        payment_key,
+        status
+    )
+SELECT
+      :customer_id
+    , :customer_nm
+    , :order_no
+    , :product_id
+    , :amount
+    , :order_date
+    , :order_status
+    , :created_at
+    , :updated_at
+    , :payment_key
+    , :status
+FROM
+    SOURCE_TABLE AS src ON CONFLICT (order_id)
+    /* or you may use [DO NOTHING;] */
+    DO
+UPDATE
+SET
+    customer_id = EXCLUDED.customer_id,
+    customer_nm = EXCLUDED.customer_nm,
+    order_no = EXCLUDED.order_no,
+    product_id = EXCLUDED.product_id,
+    amount = EXCLUDED.amount,
+    order_date = EXCLUDED.order_date,
+    order_status = EXCLUDED.order_status,
+    created_at = EXCLUDED.created_at,
+    updated_at = EXCLUDED.updated_at,
+    payment_key = EXCLUDED.payment_key,
+    status = EXCLUDED.status;

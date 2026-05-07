@@ -1,0 +1,173 @@
+{
+  "version": "3.0",
+  "lastUpdated": "2026-05-07T00:12:32.328Z",
+  "activeFeatures": [
+    "docs",
+    "kakao_map"
+  ],
+  "primaryFeature": "docs",
+  "features": {
+    "docs": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-05-06T01:12:42.760Z",
+        "lastUpdated": "2026-05-06T02:28:36.122Z"
+      },
+      "lastFile": "D:\\repo\\kakao_map\\docs\\app.js"
+    },
+    "kakao_map": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-05-06T06:05:24.766Z",
+        "lastUpdated": "2026-05-07T00:12:32.326Z"
+      },
+      "lastFile": "D:\\repo\\kakao_map\\app.js"
+    }
+  },
+  "pipeline": {
+    "currentPhase": 1,
+    "level": "Dynamic",
+    "phaseHistory": []
+  },
+  "session": {
+    "startedAt": "2026-05-06T00:46:47.080Z",
+    "onboardingCompleted": false,
+    "lastActivity": "2026-05-07T00:12:32.328Z"
+  },
+  "history": [
+    {
+      "timestamp": "2026-05-06T01:12:42.763Z",
+      "feature": "docs",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-05-06T02:28:10.737Z",
+      "feature": "docs",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-05-06T02:28:16.168Z",
+      "feature": "docs",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-05-06T02:28:36.124Z",
+      "feature": "docs",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-05-06T06:05:24.767Z",
+      "feature": "kakao_map",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-05-06T06:05:30.704Z",
+      "feature": "kakao_map",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-05-06T06:06:06.270Z",
+      "feature": "kakao_map",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-05-06T06:06:19.041Z",
+      "feature": "kakao_map",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-05-06T06:48:14.094Z",
+      "feature": "kakao_map",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-05-06T06:48:58.255Z",
+      "feature": "kakao_map",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-05-07T00:11:42.092Z",
+      "feature": "kakao_map",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-05-07T00:11:47.011Z",
+      "feature": "kakao_map",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-05-07T00:11:51.729Z",
+      "feature": "kakao_map",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-05-07T00:12:03.520Z",
+      "feature": "kakao_map",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-05-07T00:12:14.742Z",
+      "feature": "kakao_map",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-05-07T00:12:21.191Z",
+      "feature": "kakao_map",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-05-07T00:12:26.679Z",
+      "feature": "kakao_map",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-05-07T00:12:32.327Z",
+      "feature": "kakao_map",
+      "phase": "do",
+      "action": "updated"
+    }
+  ],
+  "stateMachine": {
+    "defaultWorkflow": "default",
+    "activeWorkflows": {},
+    "totalTransitions": 0
+  },
+  "automation": {
+    "globalLevel": 2,
+    "trustScore": 40,
+    "pendingApprovals": 0,
+    "lastGateResult": null
+  },
+  "team": {
+    "enabled": true,
+    "stateFile": ".bkit/runtime/agent-state.json",
+    "eventsFile": ".bkit/runtime/agent-events.jsonl"
+  }
+}

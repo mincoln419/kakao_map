@@ -1,0 +1,142 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>경로 검색 지도</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/leaflet/osm-kakao-compat.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { display: flex; height: 100vh; font-family: 'Malgun Gothic', sans-serif; font-size: 13px; }
+    #panel-left { width: 280px; min-width: 280px; border-right: 1px solid #ccc; display: flex; flex-direction: column; padding: 16px 12px; gap: 12px; overflow-y: auto; background: #fafafa; }
+    #panel-left h2, #panel-right h2 { font-size: 15px; font-weight: bold; color: #333; padding-bottom: 8px; }
+    #panel-left h2 { border-bottom: 2px solid #FEE500; }
+    #panel-right h2 { border-bottom: 2px solid #3a7bd5; }
+    .input-group { display: flex; flex-direction: column; gap: 4px; }
+    .input-group label { font-weight: bold; color: #555; }
+    .input-row { display: flex; gap: 4px; }
+    .input-row input[type="text"] { flex: 1; padding: 6px 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; outline: none; }
+    .input-row input[type="text"]:focus { border-color: #FEE500; }
+    .btn-search { padding: 6px 10px; background: #FEE500; border: 1px solid #e6d000; border-radius: 4px; cursor: pointer; font-size: 14px; }
+    .btn-search:hover { background: #f0d800; }
+    .search-results { display: none; border: 1px solid #ddd; border-radius: 4px; background: #fff; max-height: 160px; overflow-y: auto; }
+    .search-results.visible { display: block; }
+    .result-item { padding: 7px 10px; cursor: pointer; border-bottom: 1px solid #f0f0f0; line-height: 1.4; }
+    .result-item:last-child { border-bottom: none; }
+    .result-item:hover { background: #fffde7; }
+    .result-item .place-name { font-weight: bold; color: #222; }
+    .result-item .place-addr { font-size: 11px; color: #888; }
+    .selected-info { font-size: 12px; color: #1a73e8; padding: 4px 0; min-height: 18px; }
+    .divider { border-top: 1px solid #e0e0e0; }
+    #btn-route { padding: 10px; background: #3a7bd5; color: #fff; border: none; border-radius: 4px; font-size: 14px; font-weight: bold; cursor: pointer; margin-top: auto; }
+    #btn-route:hover { background: #2d68c0; }
+    #btn-route:disabled { background: #aaa; cursor: not-allowed; }
+    #map { flex: 1; }
+    #panel-right { width: 300px; min-width: 300px; border-left: 1px solid #ccc; display: flex; flex-direction: column; padding: 16px 12px; gap: 10px; overflow-y: auto; background: #fafafa; }
+    .route-card { border: 1px solid #ddd; border-radius: 6px; padding: 12px; background: #fff; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s; }
+    .route-card:hover { border-color: #3a7bd5; box-shadow: 0 2px 6px rgba(58,123,213,0.15); }
+    .route-card.active { border-color: #3a7bd5; background: #f0f6ff; box-shadow: 0 2px 8px rgba(58,123,213,0.2); }
+    .route-card h3 { font-size: 13px; font-weight: bold; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .badge { font-size: 10px; padding: 2px 6px; border-radius: 10px; color: #fff; }
+    .badge-recommend { background: #4caf50; }
+    .badge-time { background: #ff9800; }
+    .badge-distance { background: #9c27b0; }
+    .route-stats { display: flex; gap: 16px; }
+    .stat { display: flex; flex-direction: column; gap: 2px; }
+    .stat-label { font-size: 11px; color: #888; }
+    .stat-value { font-size: 16px; font-weight: bold; color: #222; }
+    .route-card .loading-text, .route-card .error-text { font-size: 12px; color: #aaa; }
+    .route-card .error-text { color: #e53935; }
+    #result-placeholder, #transit-placeholder { font-size: 13px; color: #aaa; text-align: center; margin-top: 40px; line-height: 1.5; }
+    .tab-bar { display: flex; border-bottom: 2px solid #ddd; margin: -4px -12px 4px; padding: 0 12px; }
+    .tab-btn { flex: 1; padding: 8px 4px; border: none; background: none; font-size: 13px; font-weight: bold; cursor: pointer; color: #999; border-bottom: 2px solid transparent; margin-bottom: -2px; }
+    .tab-btn.active { color: #3a7bd5; border-bottom-color: #3a7bd5; }
+    #pane-car, #pane-transit { display: flex; flex-direction: column; gap: 10px; }
+    .transit-card { border: 1px solid #ddd; border-radius: 6px; padding: 12px; background: #fff; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s; }
+    .transit-card:hover { border-color: #3a7bd5; box-shadow: 0 2px 6px rgba(58,123,213,0.15); }
+    .transit-card.active { border-color: #3a7bd5; background: #f0f6ff; }
+    .transit-summary { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+    .transit-total-time { font-size: 18px; font-weight: bold; color: #222; }
+    .transit-fare { font-size: 12px; color: #555; }
+    .transit-transfer { font-size: 11px; color: #888; margin-left: auto; }
+    .transit-legs { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
+    .transit-leg { display: inline-block; padding: 2px 6px; border-radius: 3px; color: #fff; font-size: 11px; font-weight: bold; }
+    .transit-arrow { color: #bbb; font-size: 11px; }
+    #transit-cards { display: flex; flex-direction: column; gap: 10px; }
+    #waypoints-container { display: flex; flex-direction: column; gap: 8px; }
+    .waypoint-item { display: flex; flex-direction: column; gap: 4px; border-left: 3px solid #FEE500; padding-left: 8px; }
+    .waypoint-header { display: flex; justify-content: space-between; align-items: center; }
+    .waypoint-label { font-weight: bold; color: #555; font-size: 13px; }
+    .btn-remove-wp { border: none; background: none; color: #bbb; cursor: pointer; font-size: 14px; padding: 0 4px; line-height: 1; }
+    .btn-remove-wp:hover { color: #e53935; }
+    #btn-add-waypoint { padding: 6px; background: #fff; border: 1px dashed #ccc; border-radius: 4px; cursor: pointer; color: #888; font-size: 12px; text-align: center; }
+    #btn-add-waypoint:hover { border-color: #FEE500; color: #333; background: #fffde7; }
+  </style>
+</head>
+<body>
+  <div id="panel-left">
+    <h2>경로 검색</h2>
+    <div class="input-group">
+      <label>출발지</label>
+      <div class="input-row">
+        <input type="text" id="origin-input" placeholder="출발지 검색..." />
+        <button class="btn-search" id="btn-search-origin" title="출발지 검색">검색</button>
+      </div>
+      <div class="search-results" id="origin-results"></div>
+      <div class="selected-info" id="origin-selected"></div>
+    </div>
+    <div id="waypoints-container"></div>
+    <button id="btn-add-waypoint" onclick="addWaypoint()">+ 경유지 추가</button>
+    <div class="divider"></div>
+    <div class="input-group">
+      <label>목적지</label>
+      <div class="input-row">
+        <input type="text" id="destination-input" placeholder="목적지 검색..." />
+        <button class="btn-search" id="btn-search-dest" title="목적지 검색">검색</button>
+      </div>
+      <div class="search-results" id="destination-results"></div>
+      <div class="selected-info" id="destination-selected"></div>
+    </div>
+    <button id="btn-route" disabled>경로 검색</button>
+  </div>
+  <div id="map"></div>
+  <div id="panel-right">
+    <h2>검색 결과</h2>
+    <div class="tab-bar">
+      <button class="tab-btn active" id="tab-car" onclick="switchTab('car')">자동차</button>
+      <button class="tab-btn" id="tab-transit" onclick="switchTab('transit')">대중교통</button>
+    </div>
+    <div id="pane-car">
+      <div id="result-placeholder">출발지와 목적지를 선택한 뒤<br>경로 검색 버튼을 눌러주세요.</div>
+      <div class="route-card" id="card-recommend" style="display:none;">
+        <h3><span class="badge badge-recommend">추천</span> 추천 경로</h3>
+        <div class="route-stats">
+          <div class="stat"><span class="stat-label">거리</span><span class="stat-value" id="recommend-dist">-</span></div>
+          <div class="stat"><span class="stat-label">소요시간</span><span class="stat-value" id="recommend-time">-</span></div>
+        </div>
+      </div>
+      <div class="route-card" id="card-time" style="display:none;">
+        <h3><span class="badge badge-time">빠름</span> 최단 시간</h3>
+        <div class="route-stats">
+          <div class="stat"><span class="stat-label">거리</span><span class="stat-value" id="time-dist">-</span></div>
+          <div class="stat"><span class="stat-label">소요시간</span><span class="stat-value" id="time-time">-</span></div>
+        </div>
+      </div>
+      <div class="route-card" id="card-distance" style="display:none;">
+        <h3><span class="badge badge-distance">짧음</span> 최단 거리</h3>
+        <div class="route-stats">
+          <div class="stat"><span class="stat-label">거리</span><span class="stat-value" id="distance-dist">-</span></div>
+          <div class="stat"><span class="stat-label">소요시간</span><span class="stat-value" id="distance-time">-</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="pane-transit" style="display:none">
+      <div id="transit-placeholder">출발지와 목적지를 선택한 뒤<br>경로 검색 버튼을 눌러주세요.</div>
+      <div id="transit-cards"></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

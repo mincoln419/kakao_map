@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>경로 찾기</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="../vendor/leaflet/leaflet.css"/>
+</head>
+<body>
+<div class="container">
+  <div class="sidebar">
+    <h1>경로 찾기</h1>
+    <hr class="divider"/>
+
+    <div class="input-group">
+      <label>출발지</label>
+      <div class="input-row">
+        <input type="text" id="origin-input" placeholder="장소명 또는 주소 입력"/>
+        <button class="btn-search" onclick="searchKeyword('origin')">검색</button>
+      </div>
+      <button class="loc-btn" onclick="useMyLocation()">현재 위치 사용</button>
+      <div class="search-results" id="origin-results"></div>
+    </div>
+
+    <div class="input-group">
+      <label>목적지</label>
+      <div class="input-row">
+        <input type="text" id="dest-input" placeholder="장소명 또는 주소 입력"/>
+        <button class="btn-search" onclick="searchKeyword('dest')">검색</button>
+      </div>
+      <div class="search-results" id="dest-results"></div>
+    </div>
+
+    <div class="error-msg" id="error-msg"></div>
+    <div class="loading" id="loading">불러오는 중...</div>
+
+    <button class="btn-route" id="route-btn" onclick="findRoute()">경로 찾기</button>
+
+    <hr class="divider"/>
+
+    <div id="result-panel">
+      <div class="place-row">
+        <div class="dot origin"></div>
+        <div>
+          <div class="place-name" id="origin-name"></div>
+          <div class="place-addr" id="origin-addr"></div>
+        </div>
+      </div>
+      <div class="route-arrow">→</div>
+      <div class="place-row">
+        <div class="dot dest"></div>
+        <div>
+          <div class="place-name" id="dest-name"></div>
+          <div class="place-addr" id="dest-addr"></div>
+        </div>
+      </div>
+
+      <div class="route-cards" id="route-cards"></div>
+
+      <a id="kakao-link" href="#" target="_blank" class="kakao-btn">
+        OpenStreetMap 경로 보기
+      </a>
+    </div>
+  </div>
+
+  <div id="map"></div>
+</div>
+
+<script src="../vendor/leaflet/leaflet.js"></script>
+<script src="../vendor/leaflet/osm-kakao-compat.js"></script>
+<script src="map.js"></script>
+</body>
+</html>

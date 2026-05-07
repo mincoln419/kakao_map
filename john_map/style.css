@@ -1,0 +1,194 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; background: #f0f2f5; }
+.container { display: flex; height: 100vh; }
+
+/* ── 사이드바 ── */
+.sidebar {
+  width: 360px;
+  min-width: 360px;
+  background: #fff;
+  padding: 20px;
+  box-shadow: 2px 0 12px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  z-index: 1;
+}
+.sidebar h1 { font-size: 20px; font-weight: 700; color: #1a1a2e; }
+.divider { border: none; border-top: 1px solid #eee; margin: 2px 0; }
+
+/* 입력 */
+.input-group label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #aaa;
+  letter-spacing: 0.5px;
+  margin-bottom: 5px;
+}
+.input-row { display: flex; gap: 6px; }
+.input-row input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-row input:focus {
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 3px rgba(74,144,226,0.12);
+}
+.btn-search {
+  padding: 10px 12px;
+  background: #f5f5f5;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-search:hover { background: #e8e8e8; }
+.loc-btn {
+  background: none;
+  border: none;
+  color: #4a90e2;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 2px 0;
+  text-align: left;
+}
+
+/* 검색 드롭다운 */
+.search-results {
+  display: none;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+  max-height: 180px;
+  overflow-y: auto;
+}
+.result-item {
+  padding: 9px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #f5f5f5;
+}
+.result-item:last-child { border-bottom: none; }
+.result-item:hover { background: #f0f6ff; }
+.r-name { font-size: 13px; font-weight: 600; color: #222; }
+.r-addr { font-size: 11px; color: #999; margin-top: 1px; }
+
+/* 경로 찾기 버튼 */
+.btn-route {
+  width: 100%;
+  padding: 13px;
+  background: #4a90e2;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-route:hover { background: #3a7fcf; }
+.btn-route:disabled { background: #b0c8e8; cursor: not-allowed; }
+
+/* 에러 / 로딩 */
+.error-msg {
+  display: none;
+  background: #fff5f5;
+  border: 1px solid #ffc5c5;
+  color: #c0392b;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 13px;
+}
+.loading {
+  display: none;
+  text-align: center;
+  color: #aaa;
+  font-size: 13px;
+  padding: 6px;
+}
+
+/* 결과 패널 */
+#result-panel { display: none; flex-direction: column; gap: 10px; }
+
+/* 장소 표시 */
+.place-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 10px;
+}
+.dot {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.dot.origin { background: #4a90e2; }
+.dot.dest   { background: #e84040; }
+.place-name { font-size: 13px; font-weight: 600; color: #222; }
+.place-addr { font-size: 11px; color: #999; margin-top: 1px; }
+.route-arrow { text-align: center; font-size: 16px; color: #ccc; margin: -4px 0; }
+
+/* 경로 카드 */
+.route-cards { display: flex; flex-direction: column; gap: 8px; }
+.route-card {
+  padding: 12px 14px;
+  border: 2px solid #e8e8e8;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.route-card:hover { border-color: #c0c0c0; }
+.route-card.active { box-shadow: 0 2px 10px rgba(0,0,0,0.12); }
+
+.rc-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.rc-icon { font-size: 16px; line-height: 1; }
+.rc-title { font-size: 14px; font-weight: 700; }
+.rc-badge {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 20px;
+  color: #fff;
+}
+.rc-stats { display: flex; align-items: baseline; gap: 10px; }
+.rc-time { font-size: 22px; font-weight: 800; }
+.rc-time span { font-size: 13px; font-weight: 400; margin-left: 1px; }
+.rc-dist { font-size: 13px; color: #666; }
+.rc-toll { font-size: 11px; color: #999; margin-top: 4px; }
+
+/* 카카오 링크 */
+.kakao-btn {
+  display: block;
+  text-align: center;
+  background: #FEE500;
+  color: #3C1E1E;
+  padding: 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+}
+.kakao-btn:hover { background: #f5da00; }
+
+#map { flex: 1; }
